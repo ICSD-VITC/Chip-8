@@ -4,6 +4,10 @@
 - `stack.v`: A 16-entry stack storing 16-bit return addresses, with push/pop control and empty/full status flags.
 - `timer.v`: An 8-bit countdown timer supporting reset, loading an initial value, and decrementing on a 60 Hz tick.
 
+- **Testbenches:**
+- `stack_tb.v`: Verifies reset, push/pop operations, LIFO behaviour, empty/full status flags, overflow/underflow protection, and simultaneous push/pop behaviour.
+- `timer_tb.v`: Verifies reset, loading, countdown operation, hold behaviour, zero protection, load priority over tick, and reset priority over load and tick.
+
 **Instantiation:**
 Instantiate the `stack` module in the CPU/control unit to manage subroutine return addresses. Instantiate the `timer` module wherever the CHIP-8 delay timer is managed, connecting `tick_60hz` to a 60 Hz enable signal.
 
